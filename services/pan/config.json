@@ -1,0 +1,20 @@
+{
+  "service": "pan",
+  "version": "1.0",
+  "template": "format.png",
+  "card_width": 900,
+  "fields": [
+    { "id": "pan_number", "type": "text",  "css_class": "pan-num",    "label": "PAN Number"    },
+    { "id": "name",       "type": "text",  "css_class": "pan-name",   "label": "Full Name"     },
+    { "id": "father",     "type": "text",  "css_class": "pan-father", "label": "Father Name"   },
+    { "id": "dob",        "type": "text",  "css_class": "pan-dob",    "label": "Date of Birth" },
+    { "id": "gender",     "type": "text",  "css_class": "pan-gender", "label": "Gender"        },
+    { "id": "photo",      "type": "image", "css_class": "pan-photo-main", "label": "Photo"     },
+    { "id": "signature",  "type": "image", "css_class": "pan-sign-main",  "label": "Signature" }
+  ],
+  "export": {
+    "scale": 4,
+    "format": "pdf",
+    "filename": "PAN_CARD_DocPortal.pdf"
+  }
+}

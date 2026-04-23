@@ -1,0 +1,219 @@
+/* ============================================================
+   PAN Service — Layout & Card Overlay
+   ============================================================ */
+
+.service-shell {
+  min-height: 100vh;
+  background: var(--bg);
+  padding-bottom: 3rem;
+}
+
+/* ── Top bar ──────────────────────────────────────────────── */
+.service-topbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 50;
+}
+
+.back-btn {
+  color: var(--accent);
+  font-size: .9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.back-btn:hover { text-decoration: underline; }
+
+.service-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  flex: 1;
+  text-align: center;
+}
+
+.wallet-chip {
+  background: rgba(108,99,255,.15);
+  color: var(--accent-2);
+  border-radius: 20px;
+  padding: .3rem .9rem;
+  font-size: .88rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ── Step pages ───────────────────────────────────────────── */
+.step-page { padding: 2rem; max-width: 960px; margin: 0 auto; }
+
+/* ── Form card ────────────────────────────────────────────── */
+.pan-form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.pan-form-card h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .3rem; }
+.pan-form-card .sub { color: var(--text-muted); font-size: .88rem; margin-bottom: 1.5rem; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-group.full { grid-column: 1 / -1; margin-bottom: 1rem; }
+.form-group label {
+  display: block; font-size: .82rem; color: var(--text-muted);
+  font-weight: 600; margin-bottom: .35rem;
+}
+.form-group input,
+.form-group select {
+  width: 100%; padding: .75rem 1rem;
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); color: var(--text); font-size: .95rem;
+  transition: .2s ease;
+}
+.form-group input:focus,
+.form-group select:focus { outline: none; border-color: var(--accent); }
+
+.form-group input[type="file"] {
+  padding: .5rem .75rem;
+  background: var(--surface-2);
+  border: 2px dashed var(--border);
+  cursor: pointer;
+  font-size: .85rem;
+}
+.form-group input[type="file"]:hover { border-color: var(--accent); }
+
+.file-preview-box {
+  margin-top: .5rem; height: 60px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.file-preview-box img { height: 100%; width: 100%; object-fit: contain; }
+.file-preview-box span { font-size: .8rem; color: var(--text-muted); }
+
+.cost-info {
+  display: flex; align-items: center; gap: .8rem;
+  background: rgba(108,99,255,.1); border: 1px solid rgba(108,99,255,.2);
+  border-radius: var(--radius-sm); padding: .8rem 1rem;
+  font-size: .9rem; margin-bottom: 1rem; flex-wrap: wrap;
+}
+.cost-info strong { color: var(--success); font-size: 1.05rem; }
+
+/* ── Preview top bar ──────────────────────────────────────── */
+.preview-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;
+}
+.preview-topbar h2 { font-size: 1.2rem; font-weight: 800; }
+
+.preview-note {
+  text-align: center; color: var(--text-muted);
+  font-size: .85rem; margin-top: 1.2rem;
+}
+
+/* ── Card wrapper ─────────────────────────────────────────── */
+.card-wrapper {
+  overflow-x: auto;
+  padding: 1rem;
+  background: var(--surface-2);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+/* ══════════════════════════════════════════════════════════
+   PAN CARD — pixel-perfect overlay positions
+   (Preserved from your original working code)
+══════════════════════════════════════════════════════════ */
+
+.pan-card {
+  position: relative;
+  width: 900px;
+  margin: 0 auto;
+  display: block;
+}
+
+.pan-bg { width: 100%; display: block; }
+
+/* Helper: all overlays are absolute */
+.po { position: absolute; }
+
+.pan-num {
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: bold;
+  font-size: 22px;
+  font-family: Arial, sans-serif;
+  letter-spacing: 1px;
+  color: #000;
+}
+
+.pan-name   { top: 23.5%; left: 32%; font-family: Arial, sans-serif; font-size: 15px; color: #000; }
+.pan-father { top: 29.2%; left: 32%; font-family: Arial, sans-serif; font-size: 15px; color: #000; }
+.pan-dob    { top: 35%;   left: 32%; font-family: Arial, sans-serif; font-size: 15px; color: #000; }
+.pan-gender { top: 40.5%; left: 32%; font-family: Arial, sans-serif; font-size: 15px; color: #000; }
+
+.pan-photo-main {
+  top: 45.5%;
+  left: 9.2%;
+  width: 130px;
+  height: 150px;
+  object-fit: fill;
+  border-radius: 2px;
+}
+
+.pan-sign-main {
+  top: 48%;
+  left: 31%;
+  width: 220px;
+  height: 60px;
+  object-fit: contain;
+}
+
+/* Mini strip */
+.pan-mini-photo {
+  bottom: 13.2%;
+  left: 13%;
+  width: 64.5px;
+  height: 68px;
+  object-fit: fill;
+}
+
+.pan-mini-name   { bottom: 11.2%; left: 13.3%; font-size: 11px; font-family: Arial, sans-serif; color: #000; }
+.pan-mini-father { bottom: 8.8%;  left: 13.3%; font-size: 11px; font-family: Arial, sans-serif; color: #000; }
+.pan-mini-dob    { bottom: 5.9%;  left: 13.3%; font-size: 11px; font-family: Arial, sans-serif; color: #000; }
+
+.pan-mini-pan {
+  bottom: 14.8%;
+  left: 25%;
+  font-size: 13px;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  color: #000;
+}
+
+.pan-mini-sign {
+  bottom: 7.3%;
+  left: 22.5%;
+  width: 110px;
+  height: 22px;
+  object-fit: contain;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .service-topbar { padding: .75rem 1rem; }
+  .step-page { padding: 1rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .pan-form-card { padding: 1.2rem; }
+}
